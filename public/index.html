@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>Job board</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #172033; background: #f7f8fc; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      .shell { width: min(920px, calc(100% - 36px)); margin: 52px auto; }
+      .eyebrow { margin: 0 0 9px; color: #6558d3; font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+      h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -.04em; }
+      .intro { margin: 10px 0 28px; color: #687187; line-height: 1.6; }
+      .toolbar { display: flex; gap: 12px; margin-bottom: 28px; }
+      input { width: 100%; border: 1px solid #e0e4ee; border-radius: 12px; background: white; padding: 14px 16px; color: inherit; font: inherit; outline: none; box-shadow: 0 3px 12px #1a24400a; }
+      input:focus { border-color: #8277e8; box-shadow: 0 0 0 3px #8277e81c; }
+      .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 30px 0 12px; }
+      h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+      .count { color: #737d92; font-size: 13px; }
+      .job-list { display: grid; gap: 12px; padding: 0; margin: 0; }
+      .job-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px; border: 1px solid #e7e9f1; border-radius: 16px; background: white; box-shadow: 0 5px 18px #1a244008; }
+      .job-copy { min-width: 0; }
+      .job-title { margin: 0 0 6px; font-size: 16px; font-weight: 750; }
+      .company { margin: 0; color: #687187; font-size: 14px; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .tag { padding: 5px 9px; border-radius: 7px; background: #f1f2fb; color: #555b7a; font-size: 12px; font-weight: 650; }
+      .stipend { background: #eaf8f0; color: #187448; }
+      button { flex: 0 0 auto; border: 0; border-radius: 10px; padding: 10px 14px; background: #6558d3; color: white; font: inherit; font-size: 13px; font-weight: 750; cursor: pointer; transition: transform .15s, background .15s; }
+      button:hover { transform: translateY(-1px); background: #5145bd; }
+      button:disabled { cursor: wait; opacity: .65; }
+      button.remove { background: #f2f3f8; color: #535c70; }
+      button.remove:hover { background: #e8eaf2; }
+      .empty { padding: 24px; border: 1px dashed #d9deea; border-radius: 14px; color: #7a8396; text-align: center; background: #ffffff80; line-height: 1.6; }
+      .status { min-height: 20px; margin: 12px 0 0; color: #b54747; font-size: 13px; }
+      @media (max-width: 560px) { .shell { margin: 32px auto; } .job-card { align-items: flex-start; padding: 16px; } .job-card button { padding: 9px 10px; } }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <p class="eyebrow">Career workspace</p>
+      <h1>Find your next opportunity.</h1>
+      <p class="intro">Explore open roles, keep the ones you like, and come back to them anytime.</p>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search by title, company or place" aria-label="Search jobs" />
+      </div>
+      <section aria-labelledby="jobs-heading">
+        <div class="section-head"><h2 id="jobs-heading">Explore jobs</h2><span class="count" id="jobs-count"></span></div>
+        <ul class="job-list" id="jobs" aria-live="polite"></ul>
+      </section>
+      <section aria-labelledby="saved-heading">
+        <div class="section-head"><h2 id="saved-heading">Saved jobs</h2><span class="count" id="saved-count">0 saved</span></div>
+        <ul class="job-list" id="saved-jobs" aria-live="polite"></ul>
+      </section>
+      <p class="status" id="status" role="status"></p>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
